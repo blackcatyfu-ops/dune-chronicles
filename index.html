@@ -6,10 +6,23 @@
 <title>Biên Niên Sử Xứ Cát — Hành Trình Vượt Ra Ngoài Dune 3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="description" content="Biên Niên Sử Xứ Cát: Tổng hợp trọn bộ hành trình 15.000 năm vũ trụ Dune sau Dune 3 — từ Thánh chiến Butler, Dune Messiah, Children of Dune, God Emperor đến Chapterhouse và hồi kết.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a08'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23f2cc7e' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%230b0a08'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23df7435'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://blackcatyfu-ops.github.io/dune-chronicles/">
+<meta name="description" content="Biên Niên Sử Xứ Cát: Tổng hợp trọn bộ hành trình 15.000 năm vũ trụ Dune sau Dune 3 — đối chiếu Phim vs Nguyên tác, 7 chương biên niên, giải mã các thế lực, lộ trình đọc tiếp và từ điển Codex.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://blackcatyfu-ops.github.io/dune-chronicles/">
+<meta property="og:site_name" content="Biên Niên Sử Xứ Cát">
 <meta property="og:title" content="Biên Niên Sử Xứ Cát — Hành Trình Vượt Ra Ngoài Dune 3">
-<meta property="og:description" content="Điều gì thực sự xảy ra với nhân loại trong 5.000 năm sau khi Paul Muad'Dib bước vào sa mạc? Trọn bộ 7 chương biên niên, sơ đồ huyết thống và từ điển Codex Xứ Cát.">
+<meta property="og:description" content="Điều gì thực sự xảy ra với nhân loại trong 5.000 năm sau khi Paul Muad'Dib bước vào sa mạc? Đối chiếu Phim Dune 3 vs Nguyên tác, 7 chương biên niên, lộ trình xem/đọc tiếp và từ điển Codex.">
+<meta property="og:image" content="https://blackcatyfu-ops.github.io/dune-chronicles/cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bìa Biên Niên Sử Xứ Cát — Hành Trình Vượt Ra Ngoài Dune 3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Biên Niên Sử Xứ Cát — Hành Trình Vượt Ra Ngoài Dune 3">
+<meta name="twitter:description" content="Đối chiếu Phim Dune 3 vs Nguyên tác, trọn bộ 15.000 năm biên niên sử Xứ Cát, tương lai màn ảnh và từ điển Codex.">
+<meta name="twitter:image" content="https://blackcatyfu-ops.github.io/dune-chronicles/cover.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -1002,6 +1015,98 @@
     color: #0b0a08;
   }
 
+
+  /* FAQ Accordion (Giải ngố nhanh sau Dune 3) */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0 28px;
+  }
+  details.faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  details.faq-item[open] {
+    border-color: var(--border-strong);
+  }
+  details.faq-item summary {
+    list-style: none;
+    padding: 16px 22px;
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    user-select: none;
+  }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary::after {
+    content: "+";
+    font-family: var(--font-mono);
+    font-size: 20px;
+    color: var(--spice);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+  details.faq-item[open] summary::after {
+    content: "−";
+  }
+  details.faq-item summary:hover {
+    background: var(--bg-card-hover);
+  }
+  .faq-body {
+    padding: 14px 22px 18px;
+    border-top: 1px solid var(--border);
+  }
+  .faq-body p {
+    font-size: 15px;
+    line-height: 1.74;
+    margin-bottom: 10px;
+  }
+  .faq-body p:last-child { margin-bottom: 0; }
+
+  /* Roadmap Status Badge */
+  .status-pill {
+    display: inline-block;
+    font-family: var(--font-label);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+    background: rgba(223, 116, 53, 0.16);
+    color: var(--spice);
+    border: 1px solid rgba(223, 116, 53, 0.35);
+  }
+  .status-pill.teal {
+    background: rgba(73, 155, 158, 0.16);
+    color: var(--teal);
+    border-color: rgba(73, 155, 158, 0.38);
+  }
+  .inline-jump {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--teal);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(73, 155, 158, 0.6);
+  }
+  .inline-jump:hover {
+    color: var(--gold-bright);
+    border-bottom-color: var(--gold-bright);
+  }
+
   /* Divider */
   .ornament {
     text-align: center;
@@ -1080,7 +1185,8 @@
       <li class="toc-group-label">Khởi hành</li>
       <li><a class="toc-link active" href="#cover" data-target="cover"><span class="toc-num">★</span>Bìa sách &amp; Tổng quan</a></li>
       <li><a class="toc-link" href="#bridge" data-target="bridge"><span class="toc-num">0A</span>Cầu nối sau Dune 3</a></li>
-      <li><a class="toc-link" href="#timeline" data-target="timeline"><span class="toc-num">0B</span>Dòng thời gian 15.000 năm</a></li>
+      <li><a class="toc-link" href="#film-vs-book" data-target="film-vs-book"><span class="toc-num">0B</span>Phim Dune 3 vs Nguyên tác</a></li>
+      <li><a class="toc-link" href="#timeline" data-target="timeline"><span class="toc-num">0C</span>Dòng thời gian 15.000 năm</a></li>
 
       <li class="toc-group-label">7 Chương Biên Niên</li>
       <li><a class="toc-link" href="#ch0" data-target="ch0"><span class="toc-num">00</span>Thánh chiến Butler</a></li>
@@ -1094,7 +1200,8 @@
       <li class="toc-group-label">Giải mã &amp; Phụ lục</li>
       <li><a class="toc-link" href="#lineage" data-target="lineage"><span class="toc-num">I</span>Huyết thống &amp; Duncan Idaho</a></li>
       <li><a class="toc-link" href="#codex" data-target="codex"><span class="toc-num">II</span>Từ điển Codex Xứ Cát</a></li>
-      <li><a class="toc-link" href="#epilogue" data-target="epilogue"><span class="toc-num">III</span>Lời kết: Hai ngả rẽ</a></li>
+      <li><a class="toc-link" href="#roadmap" data-target="roadmap"><span class="toc-num">III</span>Tương lai màn ảnh &amp; Đọc tiếp</a></li>
+      <li><a class="toc-link" href="#epilogue" data-target="epilogue"><span class="toc-num">IV</span>Lời kết: Hai ngả rẽ</a></li>
     </ul>
 
     <div class="sidebar-controls">
@@ -1140,8 +1247,8 @@
 
           <div class="hero-actions">
             <a href="#bridge" data-target="bridge" class="btn-gold">Bắt đầu hành trình ↓</a>
-            <a href="#timeline" data-target="timeline" class="btn-ghost">Xem dòng thời gian →</a>
-            <a href="#codex" data-target="codex" class="btn-ghost">Tra từ điển Codex</a>
+            <a href="#film-vs-book" data-target="film-vs-book" class="btn-ghost">Phim Dune 3 vs Sách</a>
+            <a href="#roadmap" data-target="roadmap" class="btn-ghost">Dune 4 &amp; Lộ trình đọc →</a>
           </div>
         </div>
       </div>
@@ -1179,7 +1286,81 @@
         </div>
       </section>
 
-      <!-- SECTION 0B: TIMELINE -->
+
+      <!-- SECTION 0B: FILM DUNE 3 VS ORIGINAL NOVEL + FAQ -->
+      <section class="block" id="film-vs-book">
+        <div class="section-kicker">Đối chiếu điện ảnh · Tránh “lệch pha” trước khi đọc tiếp</div>
+        <h2 class="sec-title">Phim <em>Dune: Part Three</em> vs Nguyên Tác <em>Dune Messiah</em></h2>
+        <p class="sec-lead">Denis Villeneuve đã cải biên rất mạnh tay ở phần 3 để tăng kịch tính điện ảnh. Nắm nhanh 5 điểm rẽ nhánh dưới đây sẽ giúp bạn bước thẳng sang <em>Children of Dune</em> mà không bị khớp mạch truyện.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 22%;">Điểm thay đổi</th>
+                <th style="width: 39%;">Trong phim <em>Dune: Part Three</em></th>
+                <th style="width: 39%;">Trong nguyên tác <em>Dune Messiah</em> (1969)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Mốc thời gian</strong></td>
+                <td>Nhảy vọt gần hai thập kỷ (khoảng 17–19 năm sau phần 2) để Alia đủ tuổi trưởng thành và cặp song sinh lớn lên thành thiếu niên.</td>
+                <td>Chỉ diễn ra <strong>12 năm</strong> sau phần 1; Alia mới ở tuổi thiếu nữ và cặp song sinh đến cuối sách mới chào đời.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Vai trò của Chani</strong></td>
+                <td>Rời bỏ Paul sau phần 2, trở thành thủ lĩnh kháng chiến (“Sand Spider”) và liên kết thực hiện phi vụ đánh cắp Sâu Cát.</td>
+                <td>Ở lại cung điện Arrakeen làm người thiếp trung thành bên cạnh Paul, nhưng bị Công chúa Irulan lén bỏ thuốc tránh thai vào thức ăn suốt nhiều năm.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Cặp song sinh Leto II &amp; Ghanima</strong></td>
+                <td>Đã là thiếu niên cùng chiến đấu bên mẹ ngoài sa mạc, chưa bộc lộ rõ năng lực ký ức tiền kiếp (<em>Pre-born</em>).</td>
+                <td>Mới lọt lòng ở cao trào cuối sách nhưng đã mang sẵn ý thức tỉnh táo cùng ký ức tổ tiên nghìn đời — chính Leto II sơ sinh đã cho Paul “mượn” đôi mắt để ném dao.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Cái chết của Chani &amp; Cao trào</strong></td>
+                <td>Bùng nổ bằng đại cảnh cướp Sâu Cát ngoài sa mạc; Kẻ đổi mặt Scytale cải trang thành chính Paul để tiếp cận và đâm chết Chani.</td>
+                <td>Vụ cướp Sâu Cát chỉ được nhắc thoáng qua trong đối thoại; cao trào diễn ra trong tĩnh lặng bi thương khi Chani qua đời ngay sau khi sinh cặp song sinh.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Cái kết của Paul</strong></td>
+                <td>Tự dùng chiếc khăn xanh của Chani bịt mắt rồi bước vào sa mạc (cố tình không đi kiểu <em>sandwalk</em>) để các con không phải gánh tội lỗi của mình.</td>
+                <td>Bị mù thật do vũ khí hạt nhân <em>Stone Burner</em>; sau khi Chani mất và cặp song sinh chào đời, năng lực tiên tri tắt lịm nên anh bước vào sa mạc theo luật cổ Fremen dành cho người mù.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="faq-dune3">Góc Giải Ngố Nhanh Sau Rạp</h3>
+        <p>Những câu hỏi khiến khán giả tranh luận nhiều nhất sau khi bước ra khỏi rạp <em>Dune 3</em> — giải mã gọn theo nền tảng nguyên tác:</p>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Bene Tleilax thực chất là ai và tại sao lại tặng bản sao Hayt (Duncan) cho Paul?</summary>
+            <div class="faq-body">
+              <p><strong>Bene Tleilax (Tleilaxu)</strong> là một chủng tộc bí mật nổi tiếng với công nghệ sinh học cấm kỵ mà phần còn lại của đế chế vừa ghê tởm vừa phải phụ thuộc. Hai “đặc sản” đáng sợ nhất của họ là <strong>Kẻ đổi mặt (Face Dancers)</strong> — những gián điệp biến hình như Scytale — và công nghệ <strong>Ghola</strong> tái tạo người chết từ tế bào.</p>
+              <p>Việc tặng ghola <strong>Hayt</strong> (bản sao của Duncan Idaho) cho Paul là một phép thử tâm lý tàn độc hai tầng: vừa gài mệnh lệnh ám sát ngầm để làm lung lay niềm tin của Paul, vừa chứng minh rằng <em>người chết có thể lấy lại hoàn toàn ký ức kiếp trước</em>. Khi Chani chết, Bene Tleilax lập tức dùng chính chứng cứ sống đó để mặc cả: giao nộp ngai vàng để đổi lấy một bản sao Chani sống lại.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Tại sao Hoa tiêu Edric lại quan trọng đến vậy trong âm mưu lật đổ Paul?</summary>
+            <div class="faq-body">
+              <p>Một quy luật bất di bất dịch trong vũ trụ <em>Dune</em> là <strong>hai người có năng lực tiên tri sẽ làm nhiễu tầm nhìn của nhau</strong>. Paul có thể nhìn thấu gần như mọi âm mưu trên toàn đế chế, nhưng chỉ cần Hoa tiêu <strong>Edric</strong> (sinh vật đột biến sống trong bể khí Hương Dược) có mặt trong phòng họp hoặc đứng cạnh các kẻ chủ mưu, sự hiện diện của hắn lập tức tạo ra một <strong>“điểm mù tiên tri”</strong> che phủ toàn bộ kế hoạch khỏi tầm mắt của Muad'Dib.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Ý nghĩa chi tiết Paul tự bịt mắt bằng khăn xanh và bước đi không dùng sandwalk ở cuối phim?</summary>
+            <div class="faq-body">
+              <p>Trong văn hóa Fremen, <strong>sandwalk</strong> là bước đi phá nhịp để tránh đánh thức Sâu Cát, còn người mù theo luật cổ phải tự bước vào sa mạc trao lại nước của mình cho bộ tộc. Việc Paul bỏ qua <em>sandwalk</em> và tự bịt mắt trong bản phim mang hai tầng biểu tượng: anh chấp nhận cái chết như một con người phàm trần thay vì sống tiếp dưới danh nghĩa “vị thần bất tử”, đồng thời cắt đứt huyền thoại cứu thế để hai đứa con có cơ hội sống một cuộc đời không bị bóng ma của cha đè nặng — dù trớ trêu thay, ở tập tiếp theo <em>Children of Dune</em>, định mệnh vẫn buộc Leto II phải bước lên ngai vàng.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 0C: TIMELINE -->
       <section class="block" id="timeline">
         <div class="section-kicker">Bản đồ thời gian</div>
         <h2 class="sec-title">Dòng Thời Gian 15.000 Năm Của Vũ Trụ <em>Dune</em></h2>
@@ -1313,7 +1494,8 @@
 
         <div class="film-bridge">
           <div class="film-bridge-title">Ghi chú cho người xem phim Dune 3</div>
-          <p>Dù điện ảnh có thể tinh giản hoặc kịch tính hóa một số tuyến phụ (như vai trò của Chani hay trường đoạn hành động), trục cốt lõi nối sang nguyên tác <em>Children of Dune</em> vẫn không đổi: <strong>Paul từ bỏ ngai vàng để tránh trở thành vị thần bạo chúa vĩnh cửu, để lại một đế chế rạn nứt và cặp song sinh mang ký ức nghìn đời trong tay Alia.</strong></p>
+          <p>Dù bản phim của Denis Villeneuve rẽ nhánh mạnh tay ở mốc thời gian, tuyến kháng chiến của Chani và trận cướp Sâu Cát, trục bi kịch nối sang nguyên tác <em>Children of Dune</em> vẫn không đổi: <strong>Paul từ bỏ ngai vàng để tránh trở thành vị thần bạo chúa vĩnh cửu, để lại một đế chế rạn nứt và di sản nặng nề cho thế hệ con cái.</strong></p>
+          <a class="inline-jump" href="#film-vs-book" data-target="film-vs-book">↑ Xem bảng đối chiếu 5 điểm khác biệt giữa Phim Dune 3 và Nguyên tác</a>
         </div>
 
         <div class="takeaway">
@@ -1590,7 +1772,7 @@
           <input type="text" class="codex-search" id="codex-search" placeholder="Tìm thuật ngữ (vd: Ghola, Golden Path, Abomination, No-ship, Kralizec...)">
           <button type="button" class="btn-ghost" id="codex-clear-btn" style="padding: 10px 16px;">Xóa</button>
         </div>
-        <div class="codex-count" id="codex-count">Hiển thị 12 / 12 thuật ngữ</div>
+        <div class="codex-count" id="codex-count">Hiển thị 15 / 15 thuật ngữ</div>
 
         <div class="codex-grid" id="codex-grid">
           <div class="codex-item"><div class="codex-term">Kwisatz Haderach</div><p class="codex-def">“Đường tắt của Đấng tối cao” — mục tiêu lai tạo gen 10.000 năm của Bene Gesserit nhằm tạo ra người đàn ông có thể nhìn thấu cả ký ức tổ tiên bên nội lẫn bên ngoại và dự đoán tương lai.</p></div>
@@ -1605,6 +1787,62 @@
           <div class="codex-item"><div class="codex-term">Honored Matres</div><p class="codex-def">Hội nữ chiến binh cực đoan trở về từ Cuộc Phân Tán (bắt nguồn từ các nhánh Fish Speakers và Bene Gesserit lưu vong). Chúng thống trị bằng bạo lực hủy diệt và kỹ thuật thao túng tình dục gây nghiện.</p></div>
           <div class="codex-item"><div class="codex-term">Stone Burner (Lò đốt đá)</div><p class="codex-def">Loại vũ khí hạt nhân phát ra bức xạ <em>J-rays</em> có thể xuyên sâu vào lõi hành tinh và thiêu rụi hoàn toàn võng mạc mắt của bất kỳ ai nhìn thấy — nguyên nhân khiến Paul Atreides bị mù trong <em>Dune Messiah</em>.</p></div>
           <div class="codex-item"><div class="codex-term">Kralizec</div><p class="codex-def">Theo truyền thuyết Fremen là “Cơn bão Bão tố” hay “Trận chiến tận thế ở cuối thời gian” — được Leto II tiên đoán và được Brian Herbert hiện thực hóa thành cuộc đại chiến cuối cùng giữa Nhân loại và Đế chế Máy móc.</p></div>
+          <div class="codex-item"><div class="codex-term">Bene Tleilax (Tleilaxu)</div><p class="codex-def">Chủng tộc bí mật bậc thầy về công nghệ sinh học cấm kỵ — cha đẻ của <em>Ghola</em> (bản sao tái tạo từ người chết), <em>Kẻ đổi mặt (Face Dancers)</em> và sau này là Hương Dược nhân tạo.</p></div>
+          <div class="codex-item"><div class="codex-term">Hoa tiêu (Guild Navigator)</div><p class="codex-def">Thành viên cấp cao của Hội Hoa tiêu, sống hoàn toàn trong bể khí Hương Dược đậm đặc. Nhờ năng lực tiên tri hạn chế để bẻ cong không gian, sự hiện diện của họ tạo ra “điểm mù” vô hiệu hóa tiên tri của đối thủ.</p></div>
+          <div class="codex-item"><div class="codex-term">Sandwalk (Bước đi sa mạc)</div><p class="codex-def">Kỹ thuật bước đi phá nhịp không theo quy luật của người Fremen nhằm đánh lừa cảm nhận rung chấn của Sâu Cát. Cố tình đi bình thường giữa sa mạc mở đồng nghĩa với việc tự tìm đến cái chết.</p></div>
+        </div>
+      </section>
+
+
+      <!-- APPENDIX III: FRANCHISE ROADMAP & READING GUIDE -->
+      <section class="block" id="roadmap">
+        <div class="section-kicker">Phụ lục III · Sau khi bước ra khỏi rạp</div>
+        <h2 class="sec-title">Bản Đồ Tương Lai Màn Ảnh &amp; Lộ Trình Đọc Tiếp</h2>
+        <p class="sec-lead">Bao giờ có <em>Dune 4</em>? Xem gì trong lúc chờ đợi? Và nếu muốn cầm sách lên đọc tiếp thì nên bắt đầu từ tập nào?</p>
+
+        <h3>1. Tương lai trên màn ảnh</h3>
+        <div class="card-grid">
+          <div class="info-card">
+            <span class="status-pill">Chưa xác nhận chính thức</span>
+            <h4>Dune 4 (<em>Children of Dune</em>) &amp; Bản chuyển thể 2003</h4>
+            <p>Warner Bros. và Legendary chưa bật đèn xanh chính thức cho phần 4, và <strong>Denis Villeneuve đã khẳng định sẽ không quay lại đạo diễn</strong> sau bộ ba phim của mình (nếu triển khai tiếp sẽ do đạo diễn mới cầm trịch). Trong lúc chờ đợi, bạn có thể tìm xem miniseries <strong><em>Frank Herbert's Children of Dune</em> (2003)</strong> — bản chuyển thể cũ khá sát nguyên tác với James McAvoy thủ vai Leto II.</p>
+          </div>
+          <div class="info-card">
+            <span class="status-pill teal">Mùa 2 · Dự kiến 2027</span>
+            <h4><em>Dune: Prophecy</em> (HBO)</h4>
+            <p>Series truyền hình tiền truyện lấy bối cảnh <strong>10.000 năm trước thời Paul</strong> (ngay sau Thánh chiến Butler). Sau mùa 1 mở màn về sự trỗi dậy của hội Bene Gesserit, <strong>Season 2 (dự kiến 2027)</strong> tiếp tục đào sâu nguồn gốc Bene Tleilax, Hội Hoa tiêu và hành trình đặt chân lên Arrakis — kết nối trực tiếp với các phe phái vừa xuất hiện trong <em>Dune 3</em>.</p>
+          </div>
+        </div>
+
+        <h3>2. Nên đọc tiếp tiểu thuyết từ tập nào?</h3>
+        <div class="film-bridge">
+          <div class="film-bridge-title">Lời khuyên quan trọng cho khán giả xem phim Dune 3</div>
+          <p><strong>Đừng nhảy thẳng sang tập 3 (<em>Children of Dune</em>) — hãy bắt đầu từ tập 2 (<em>Dune Messiah</em>).</strong> Cuốn <em>Dune Messiah</em> rất mỏng (chỉ khoảng 250 trang, đọc vèo vài buổi là xong) nhưng đóng vai trò “khớp nối” bắt buộc: vì bản phim <em>Dune 3</em> đã thay đổi sâu tuổi tác của cặp song sinh và cái kết của Chani, đọc lại tập 2 sẽ giúp bạn nhập cuộc <em>Children of Dune</em> mượt mà và không bị sốc trước trạng thái <em>Pre-born</em> của Leto II và Ghanima.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Mục tiêu của bạn</th><th>Lộ trình đọc khuyến nghị</th><th>Trải nghiệm mang lại</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chỉ muốn khép trọn tuyến gia tộc Atreides</strong></td>
+                <td><em>Dune Messiah</em> → <em>Children of Dune</em> → <em>God Emperor of Dune</em> (Tập 2–4)</td>
+                <td>Thấy trọn vẹn bi kịch của Paul, sự biến đổi của Leto II và đỉnh cao triết học về Con Đường Vàng.</td>
+              </tr>
+              <tr>
+                <td><strong>Muốn trọn vẹn di sản Frank Herbert</strong></td>
+                <td>Đọc đủ 6 tập gốc tới <em>Heretics of Dune</em> &amp; <em>Chapterhouse: Dune</em> (Tập 2–6)</td>
+                <td>Nhịp độ hành động bùng nổ trở lại với Bene Gesserit, Miles Teg, Honored Matres và cái kết mở đầy tự do.</td>
+              </tr>
+              <tr>
+                <td><strong>Muốn khép kín mọi vòng lặp 15.000 năm</strong></td>
+                <td>Đọc thêm <em>Hunters of Dune</em> &amp; <em>Sandworms of Dune</em> (Tập 7–8, Brian Herbert)</td>
+                <td>Giải mã trùm cuối Đế chế Máy móc, chứng kiến dàn huyền thoại hồi sinh và cuộc đoàn tụ của Paul – Chani.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -1633,7 +1871,7 @@
         </div>
 
         <div class="chapter-nav">
-          <a href="#codex" data-target="codex">← Từ điển Codex</a>
+          <a href="#roadmap" data-target="roadmap">← Tương lai màn ảnh &amp; Đọc tiếp</a>
           <a href="#cover" data-target="cover">↑ Về bìa sách</a>
         </div>
       </section>
@@ -1642,7 +1880,7 @@
 
     <footer>
       <div class="quote-end">“Nỗi sợ là kẻ hủy diệt tâm trí.”</div>
-      <div>Biên Niên Sử Xứ Cát · Ấn bản HTML trọn gói dành cho khán giả <em>Dune 3</em></div>
+      <div>Biên Niên Sử Xứ Cát · Ấn bản HTML trọn gói · Kèm đối chiếu Phim vs Sách &amp; Roadmap dành cho khán giả <em>Dune 3</em></div>
     </footer>
   </main>
 </div>
