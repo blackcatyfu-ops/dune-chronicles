@@ -19,6 +19,7 @@ Release date: 2026-12-20
 
 ## Scope
 Targeted v5 hardening; no framework, backend, analytics, or third-party runtime dependency.
+- Fix four double-encoded `&amp;amp;` strings in responsive `data-label` attributes so mobile labels render a real ampersand.
 
 # Dune Chronicles — v1.1
 Release date: 2026-12-20
