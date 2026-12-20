@@ -269,6 +269,15 @@
     align-items: center;
     justify-content: space-between;
     z-index: 850;
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.26s cubic-bezier(.22, 1, .36, 1), opacity 0.2s ease;
+    will-change: transform;
+  }
+  .mobile-bar.bar-hidden {
+    transform: translateY(calc(-100% - 8px));
+    opacity: 0;
+    pointer-events: none;
   }
   [data-theme="parchment"] .mobile-bar {
     background: rgba(246, 240, 228, 0.95);
@@ -1140,6 +1149,7 @@
     .sidebar-close { display: inline-flex; align-items: center; justify-content: center; }
     .mobile-bar { display: flex; }
     .main { margin-left: 0; width: 100%; padding-top: 56px; }
+    header.hero, section.block { scroll-margin-top: 18px; }
     .hero-grid { grid-template-columns: 1fr; gap: 32px; }
     .book-cover-frame { max-width: 320px; margin: 0 auto; }
   }
@@ -1164,7 +1174,7 @@
 <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
 <!-- Mobile Top Navigation -->
-<div class="mobile-bar">
+<div class="mobile-bar" id="mobile-bar">
   <button type="button" class="menu-toggle" id="menu-open-btn">☰ Mục lục</button>
   <span style="font-family: var(--font-display); color: var(--gold-bright); font-size: 13px; letter-spacing: 0.08em;">BIÊN NIÊN SỬ XỨ CÁT</span>
   <button type="button" class="menu-toggle" id="mobile-theme-btn">☀ Giấy</button>
@@ -1899,6 +1909,7 @@
 (function() {
   const sidebar = document.getElementById('sidebar');
   const backdrop = document.getElementById('sidebar-backdrop');
+  const mobileBar = document.getElementById('mobile-bar');
   const menuOpenBtn = document.getElementById('menu-open-btn');
   const menuCloseBtn = document.getElementById('menu-close-btn');
   const progressBar = document.getElementById('progress-bar');
@@ -1916,6 +1927,7 @@
   function openSidebar() {
     sidebar.classList.add('open');
     backdrop.classList.add('open');
+    if (mobileBar) mobileBar.classList.remove('bar-hidden');
   }
   function closeSidebar() {
     sidebar.classList.remove('open');
@@ -1933,11 +1945,17 @@
     });
   }
 
+  let navScrollLockUntil = 0;
+
   function scrollToSection(targetId) {
     const el = document.getElementById(targetId);
     if (!el) return;
     closeSidebar();
     setActiveToc(targetId);
+    navScrollLockUntil = Date.now() + 700;
+    if (mobileBar && window.innerWidth <= 1024) {
+      mobileBar.classList.toggle('bar-hidden', targetId !== 'cover');
+    }
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     try {
       if (window.history && window.history.replaceState) {
@@ -1973,9 +1991,12 @@
     })
     .filter(Boolean);
 
+  let lastScrollTop = 0;
+
   function onScroll() {
     const doc = document.documentElement;
-    const scrollTop = window.pageYOffset || doc.scrollTop || document.body.scrollTop || 0;
+    const rawTop = window.pageYOffset || doc.scrollTop || document.body.scrollTop || 0;
+    const scrollTop = Math.max(0, rawTop);
     const scrollHeight = Math.max(doc.scrollHeight, document.body.scrollHeight) - window.innerHeight;
     const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
     progressBar.style.width = pct.toFixed(1) + '%';
@@ -1983,6 +2004,21 @@
     if (backTopBtn) {
       backTopBtn.classList.toggle('show', scrollTop > 420);
     }
+
+    // Auto-hide mobile top bar while scrolling down to read, reveal on scroll up
+    if (mobileBar && window.innerWidth <= 1024) {
+      if (scrollTop <= 48 || sidebar.classList.contains('open')) {
+        mobileBar.classList.remove('bar-hidden');
+      } else if (Date.now() > navScrollLockUntil) {
+        const delta = scrollTop - lastScrollTop;
+        if (delta > 10 && scrollTop > 72) {
+          mobileBar.classList.add('bar-hidden');
+        } else if (delta < -14) {
+          mobileBar.classList.remove('bar-hidden');
+        }
+      }
+    }
+    lastScrollTop = scrollTop;
 
     // Determine active section robustly without relying solely on IntersectionObserver
     let currentId = trackedSections[0] ? trackedSections[0].id : 'cover';
