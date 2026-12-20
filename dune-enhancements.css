@@ -1,0 +1,223 @@
+/* Dune Chronicles enhancement layer — appended to the existing design system. */
+:root {
+  --dune-focus: #f2cc7e;
+  --dune-line: rgba(214, 169, 84, .30);
+}
+
+.dune-spoiler-notice,
+.dune-canon-note,
+.dune-source-note,
+.dune-journey-card,
+.dune-lineage-branch {
+  color: var(--text);
+}
+
+.dune-spoiler-notice {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--spice);
+  border-radius: 11px;
+  background: linear-gradient(100deg, rgba(223,116,53,.11), rgba(214,169,84,.04));
+}
+.dune-spoiler-notice p { margin: 0; font-size: 13.5px; line-height: 1.65; }
+.dune-spoiler-notice strong { color: var(--gold-bright); }
+.dune-spoiler-notice button {
+  flex: 0 0 auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: var(--bg-card);
+  color: var(--gold-bright);
+  font: 600 12px var(--font-body);
+  cursor: pointer;
+}
+.dune-spoiler-notice button:focus-visible,
+.dune-journey-card a:focus-visible,
+.dune-canon-chip:focus-visible,
+.dune-enhancement a:focus-visible,
+.dune-enhancement button:focus-visible,
+.book-cover-frame:focus-visible,
+.chapter-banner:focus-visible {
+  outline: 2px solid var(--dune-focus);
+  outline-offset: 3px;
+}
+
+.dune-enhancement.block { padding-top: 14px; }
+.dune-enhancement .dune-intro { max-width: 720px; }
+.dune-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 18px;
+}
+.dune-journey-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  transition: border-color .2s ease, transform .2s ease, background .2s ease;
+}
+.dune-journey-card:hover { border-color: var(--border-strong); transform: translateY(-2px); background: var(--bg-card-hover); }
+.dune-journey-card .dune-card-kicker {
+  margin-bottom: 9px;
+  color: var(--spice);
+  font: 600 10px var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.dune-journey-card h3 { margin: 0 0 8px; font: 700 20px var(--font-display); color: var(--gold-bright); }
+.dune-journey-card p { flex: 1; margin: 0 0 16px; color: var(--text-soft); font-size: 13px; line-height: 1.65; }
+.dune-journey-card a { align-self: flex-start; color: var(--gold-bright); font-size: 12px; font-weight: 700; text-decoration: none; }
+.dune-journey-card a:hover { text-decoration: underline; }
+
+.dune-canon-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+.dune-canon-chip,
+.dune-canon-badge,
+.dune-codex-category {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: var(--text-muted);
+  font: 600 9px var(--font-mono);
+  letter-spacing: .07em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  background: var(--bg-elevated);
+}
+.dune-canon-chip.original,
+.dune-canon-badge.original { border-color: rgba(73,155,158,.42); color: var(--teal); }
+.dune-canon-chip.expanded,
+.dune-canon-badge.expanded { border-color: rgba(223,116,53,.42); color: var(--spice); }
+.dune-canon-chip.film,
+.dune-canon-badge.film { border-color: var(--border-strong); color: var(--gold-bright); }
+.dune-canon-chip.interpretation,
+.dune-canon-badge.interpretation { border-style: dashed; }
+.dune-canon-badge { margin: 10px 0 3px; }
+
+.dune-canon-note {
+  margin: 12px 0 22px;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.dune-canon-note strong { color: var(--gold-bright); }
+.dune-source-note {
+  margin: 18px 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+.dune-source-note summary {
+  cursor: pointer;
+  padding: 12px 16px;
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.dune-source-note .dune-source-body { padding: 0 16px 14px; }
+.dune-source-note p { margin: 6px 0; font-size: 12.5px; line-height: 1.6; }
+.dune-source-note a { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
+.dune-source-note a:hover { color: var(--spice); }
+
+.dune-film-delta {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(73,155,158,.38);
+  border-radius: 9px;
+  background: rgba(73,155,158,.07);
+}
+.dune-film-delta h4 { margin: 0 0 7px; color: var(--teal); font: 700 13px var(--font-label); }
+.dune-film-delta p { margin: 0; font-size: 13px; line-height: 1.65; }
+.dune-film-delta a { color: var(--gold-bright); text-decoration: underline; text-underline-offset: 3px; }
+
+.dune-lineage-v2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 18px 0 26px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+.dune-lineage-root {
+  justify-self: center;
+  width: min(100%, 360px);
+  padding: 13px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  text-align: center;
+}
+.dune-lineage-root strong,
+.dune-lineage-node strong { display: block; color: var(--gold-bright); font: 700 14px var(--font-display); }
+.dune-lineage-root small,
+.dune-lineage-node small { display: block; margin-top: 3px; color: var(--text-muted); font-size: 11px; line-height: 1.5; }
+.dune-lineage-root .dune-down-arrow { display: block; margin-top: 7px; color: var(--spice); }
+.dune-lineage-branches { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.dune-lineage-branch {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+.dune-lineage-branch h4 { margin: 0 0 12px; color: var(--text-muted); font: 600 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.dune-lineage-node { margin: 8px 0; padding: 11px 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg-card); }
+.dune-lineage-connector { margin: 2px 0 2px 18px; color: var(--spice); font-size: 12px; }
+.dune-lineage-footnote { margin: 0; color: var(--text-muted); font-size: 11.5px; line-height: 1.6; }
+
+#codex-grid .codex-item { position: relative; }
+#codex-grid .codex-term { padding-right: 8px; }
+.dune-codex-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 0; }
+.dune-codex-category { padding: 3px 7px; font-size: 8px; }
+.dune-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+#codex-search:focus-visible { outline: 2px solid var(--dune-focus); outline-offset: 2px; }
+#codex-count[aria-live] { min-height: 1.5em; }
+
+@media (max-width: 900px) {
+  .dune-journey-grid { grid-template-columns: 1fr; }
+  .dune-journey-card { min-height: 0; }
+}
+@media (max-width: 680px) {
+  .dune-spoiler-notice { flex-direction: column; }
+  .dune-journey-card { padding: 17px; }
+  .dune-lineage-v2 { padding: 13px; }
+  .dune-lineage-branches { grid-template-columns: 1fr; }
+  .dune-lineage-root { width: 100%; }
+  #codex-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
