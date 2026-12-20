@@ -1,3 +1,26 @@
+# Dune Chronicles — v5.1
+Release date: 2026-12-20
+
+## UX and accessibility
+- Add keyboard focus containment to the mobile navigation drawer.
+- Restore focus when the drawer is dismissed via backdrop or Escape.
+- Move keyboard focus to the selected section after TOC navigation.
+- Keep entity hover previews stable while pointer remains on the same reference.
+- Synchronize lightbox aria-hidden state and label it from its visible caption and description.
+
+## Content integrity
+- Label Chani and Duncan entries as mixed book + film references.
+- Map Golden Path to Leto II, not to the Scattering.
+- Remove duplicate case-variant No-Ship matching.
+
+## Reliability and distribution
+- Add local cover-art fallback for failed Codex, popover, and lightbox images.
+- Align Open Graph and Twitter descriptions around the 15,000-year scope and 30 illustrated Codex entries.
+
+## Scope
+Targeted v5 hardening; no framework, backend, analytics, or third-party runtime dependency.
+- Fix four double-encoded `&amp;amp;` strings in responsive `data-label` attributes so mobile labels render a real ampersand.
+
 # Dune Chronicles — v1.1
 Release date: 2026-12-20
 

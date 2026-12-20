@@ -26,7 +26,7 @@
     "sub": "Chiến binh Fremen · Mẹ cặp song sinh",
     "cat": "character",
     "catLabel": "Nhân vật",
-    "canon": "Nguyên tác",
+    "canon": "Nguyên tác + phim",
     "img": "assets/img/codex/02-chani.webp",
     "def": "Nữ chiến binh Fremen xuất chúng và là tình yêu duy nhất của Paul. Trong nguyên tác Dune Messiah, cô qua đời ngay khi sinh cặp song sinh Leto II và Ghanima; trong bản phim Dune 3, cô trở thành thủ lĩnh kháng chiến 'Sand Spider'.",
     "aliases": "chani sihayá sand spider fremen",
@@ -61,7 +61,9 @@
     "aliases": "leto ii god emperor hoàng đế thần bạo chúa sâu cát golden path con đường vàng",
     "patterns": [
       "Hoàng đế Thần Leto II",
-      "Leto II"
+      "Leto II",
+      "Con Đường Vàng",
+      "Golden Path"
     ]
   },
   {
@@ -85,7 +87,7 @@
     "sub": "Kiếm sĩ bất tử · Mỏ neo nhân tính",
     "cat": "character",
     "catLabel": "Nhân vật",
-    "canon": "Nguyên tác",
+    "canon": "Nguyên tác + phim",
     "img": "assets/img/codex/06-duncan-idaho.webp",
     "def": "Nhân vật duy nhất xuất hiện trong cả 6 tập gốc của Frank Herbert. Hy sinh ở phần 1 nhưng liên tục được Bene Tleilax tái tạo dưới dạng ghola (mở đầu là Hayt có đôi mắt kim loại) qua nhiều thế hệ để làm mỏ neo nhân tính cho đế chế.",
     "aliases": "duncan idaho hayt ghola kiếm sĩ atreides",
@@ -419,7 +421,6 @@
     "aliases": "no-ship no ship không-thuyền tàu tàng hình ixian",
     "patterns": [
       "No-Ship",
-      "No-ship",
       "Không-Thuyền",
       "tàu tàng hình"
     ]
@@ -436,9 +437,7 @@
     "aliases": "the scattering cuộc phân tán đại di cư golden path con đường vàng",
     "patterns": [
       "Cuộc Phân Tán",
-      "The Scattering",
-      "Con Đường Vàng",
-      "Golden Path"
+      "The Scattering"
     ]
   },
   {
@@ -513,13 +512,13 @@
     sidebar.classList.remove('open');
     backdrop.classList.remove('open');
     if (menuOpenBtn) menuOpenBtn.setAttribute('aria-expanded', 'false');
-    if (restoreFocus && drawerReturnFocus && typeof drawerReturnFocus.focus === 'function') {
-      drawerReturnFocus.focus();
-    }
+    const returnTarget = drawerReturnFocus;
+    drawerReturnFocus = null;
+    if (restoreFocus && returnTarget && typeof returnTarget.focus === 'function') returnTarget.focus();
   }
   if (menuOpenBtn) menuOpenBtn.addEventListener('click', openSidebar);
   if (menuCloseBtn) menuCloseBtn.addEventListener('click', function() { closeSidebar(true); });
-  if (backdrop) backdrop.addEventListener('click', function() { closeSidebar(false); });
+  if (backdrop) backdrop.addEventListener('click', function() { closeSidebar(true); });
 
   // 3. Smooth Navigation & TOC Sync
   let navScrollLockUntil = 0;
@@ -539,6 +538,8 @@
       mobileBar.classList.toggle('bar-hidden', targetId !== 'cover');
     }
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
     try {
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, '', '#' + targetId);
@@ -653,17 +654,17 @@
     lightboxReturnFocus = document.activeElement;
     lightboxImg.src = src;
     lightboxImg.alt = title || '';
+    lightboxImg.onerror = function() { this.onerror = null; this.src = 'assets/img/cover-book.webp'; };
     if (lightboxCap) lightboxCap.textContent = title || '';
-    if (lightboxDesc) {
-      lightboxDesc.textContent = desc || '';
-      lightboxDesc.style.display = desc ? '' : 'none';
-    }
+    if (lightboxDesc) { lightboxDesc.textContent = desc || ''; lightboxDesc.style.display = desc ? '' : 'none'; }
     lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
     if (lightboxClose) lightboxClose.focus();
   }
   function closeLightbox() {
     if (!lightbox || !lightbox.classList.contains('open')) return;
     lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
     if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === 'function') {
       lightboxReturnFocus.focus();
     }
@@ -699,6 +700,12 @@
     } else if (e.key === 'Tab' && lightbox && lightbox.classList.contains('open')) {
       e.preventDefault();
       if (lightboxClose) lightboxClose.focus();
+    } else if (e.key === 'Tab' && sidebar && sidebar.classList.contains('open') && window.innerWidth <= 1024) {
+      const focusables = Array.from(sidebar.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function(el) { return !el.hidden && el.getAttribute('aria-hidden') !== 'true' && el.getClientRects().length > 0; });
+      if (!focusables.length) { e.preventDefault(); return; }
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !sidebar.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !sidebar.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
     }
   });
 
@@ -735,6 +742,12 @@
           '<p class="codex-def">' + ent.def + '</p>' +
         '</div>';
 
+      const cardImage = card.querySelector('img');
+      if (cardImage) cardImage.addEventListener('error', function() {
+        if (this.dataset.fallbackAttempted) { this.hidden = true; return; }
+        this.dataset.fallbackAttempted = '1';
+        this.src = 'assets/img/cover-book.webp';
+      });
       card.addEventListener('click', function() {
         openLightbox(ent.img, ent.name + ' — ' + ent.sub, ent.def);
       });
@@ -889,7 +902,7 @@
     if (!popover || window.innerWidth <= 680) return;
     const ent = ENTITY_MAP.get(el.dataset.entity);
     if (!ent) return;
-    if (popImg) { popImg.src = ent.img; popImg.alt = ent.name; }
+    if (popImg) { popImg.src = ent.img; popImg.alt = ent.name; popImg.onerror = function() { this.onerror = null; this.src = 'assets/img/cover-book.webp'; }; }
     if (popCat) popCat.textContent = ent.catLabel + ' · ' + ent.canon;
     if (popTitle) popTitle.textContent = ent.name;
     if (popDesc) popDesc.textContent = ent.def;
@@ -908,7 +921,8 @@
     });
     document.addEventListener('mouseout', function(e) {
       const ref = e.target.closest('.entity-ref');
-      if (ref) hidePopover();
+      const next = e.relatedTarget;
+      if (ref && !(next && next.closest && next.closest('.entity-ref') === ref)) hidePopover();
     });
   }
   document.addEventListener('focusin', function(e) {
