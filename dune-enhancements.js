@@ -143,7 +143,7 @@
       const body = $('.faq-body', haytFaq) || haytFaq;
       const delta = document.createElement('div');
       delta.className = 'dune-film-delta';
-      delta.innerHTML = '<h4>KHÁC BIỆT VỚI PHIM · DUNE: PART THREE (2026)</h4><p>Trong phim, Hayt còn những mảnh ký ức nhưng không hoàn toàn trở lại thành Duncan. Trong tiểu thuyết <em>Dune Messiah</em>, mệnh lệnh ám sát Paul và sự thức tỉnh ký ức Duncan là mắt xích quan trọng chứng minh ghola có thể khôi phục bản ngã cũ. Đây là khác biệt cốt truyện, không chỉ là thay đổi tên gọi. <a href="https://ew.com/dune-part-three-biggest-changes-from-book-to-movie-12390327" target="_blank" rel="noopener noreferrer">Đối chiếu phân tích EW</a>.</p>';
+      delta.innerHTML = '<h4>KHÁC BIỆT VỚI PHIM · DUNE: PART THREE (2026)</h4><p>Trong phim, Hayt không khôi phục ký ức Duncan; anh vẫn là ghola được đưa trở lại để phục vụ phe Atreides. Trong tiểu thuyết <em>Dune Messiah</em>, mệnh lệnh ám sát Paul và sự thức tỉnh ký ức Duncan là mắt xích quan trọng chứng minh ghola có thể khôi phục bản ngã cũ. Đây là khác biệt cốt truyện, không chỉ là thay đổi tên gọi. <a href="https://ew.com/dune-part-three-biggest-changes-from-book-to-movie-12390327" target="_blank" rel="noopener noreferrer">Đối chiếu phân tích EW</a>.</p>';
       body.appendChild(delta);
     }
 
